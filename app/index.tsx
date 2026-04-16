@@ -4,11 +4,12 @@ import { styled } from "nativewind";
 import { Text } from "react-native";
 import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 
-const SafeAreaView =  styled(RNSafeAreaView)
+const SafeAreaView = styled(RNSafeAreaView);
+
 export default function Home() {
     return (
         <SafeAreaView className="flex-1  p-5  ">
-            <Text className="text-xl font-bold text-yellow-500">
+            <Text className="text-xl  text-yellow-500 font-sans-bold">
                 Welcome to App!
             </Text>
             <Link href="/Onboarding" className="w-full mt-4 rounded bg-primary text-white p-4">
