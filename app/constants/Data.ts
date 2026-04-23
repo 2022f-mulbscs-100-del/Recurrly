@@ -1,25 +1,138 @@
 import { Icons } from "./Icons";
- const tabs = [
-    {
-        name: 'index',
-        title: 'Home',
-        icon: Icons.home,
-    },
-    {
-        name: 'Subscription',
-        title: 'Subscription',
-        icon: Icons.wallet,
-    },
-    {
-        name: 'Settings',
-        title: 'Settings',
-        icon: Icons.setting,
-    },
-    {
-        name: 'Insight',
-        title: 'Insight',
-        icon: Icons.activity,
-    }
-]
 
-export default tabs;
+export type AppTab = {
+    name: string;
+    title: string;
+    icon: any;
+}
+
+export type UpcomingSubscription ={
+    id: string;
+    icon: any;
+    name: string;
+    price: number;
+    currency: string;
+    daysLeft: number;
+}
+
+export type Subscription = {
+    id: string;
+    icon: any;
+    name: string;
+    plan: string;
+    category: string;
+    paymentMethod: string;
+    status: "active" | "paused" | "cancelled";
+    startDate: string;
+    price: number;
+    currency: string;
+    billing: "Monthly" | "Yearly";
+    renewalDate: string;
+    color: string;
+}
+
+export const tabs: AppTab[] = [
+    { name: "index", title: "Home", icon: Icons.home },
+    { name: "Subscription", title: "Subscriptions", icon: Icons.wallet },
+    { name: "Insight", title: "Insights", icon: Icons.activity },
+    { name: "Settings", title: "Settings", icon: Icons.setting },
+];
+
+export const HOME_USER = {
+    name: "Adrian | JS Mastery",
+};
+
+export const HOME_BALANCE = {
+    amount: 2489.48,
+    nextRenewalDate: "2026-03-18T09:00:00.000Z",
+};
+
+export const UPCOMING_SUBSCRIPTIONS: UpcomingSubscription[] = [
+    {
+        id: "spotify",
+        icon: Icons.spotify,
+        name: "Spotify",
+        price: 5.99,
+        currency: "USD",
+        daysLeft: 2,
+    },
+    {
+        id: "notion",
+        icon: Icons.notion,
+        name: "Notion",
+        price: 12.0,
+        currency: "USD",
+        daysLeft: 4,
+    },
+    {
+        id: "figma",
+        icon: Icons.figma,
+        name: "Figma",
+        price: 15.0,
+        currency: "USD",
+        daysLeft: 6,
+    },
+];
+
+export const HOME_SUBSCRIPTIONS: Subscription[] = [
+    {
+        id: "adobe-creative-cloud",
+        icon: Icons.adobe,
+        name: "Adobe Creative Cloud",
+        plan: "Teams Plan",
+        category: "Design",
+        paymentMethod: "Visa ending in 8530",
+        status: "active",
+        startDate: "2025-03-20T10:00:00.000Z",
+        price: 77.49,
+        currency: "USD",
+        billing: "Monthly",
+        renewalDate: "2026-03-20T10:00:00.000Z",
+        color: "#f5c542",
+    },
+    {
+        id: "github-pro",
+        icon: Icons.github,
+        name: "GitHub Pro",
+        plan: "Developer",
+        category: "Developer Tools",
+        paymentMethod: "Mastercard ending in 2408",
+        status: "active",
+        startDate: "2024-11-24T10:00:00.000Z",
+        price: 9.99,
+        currency: "USD",
+        billing: "Monthly",
+        renewalDate: "2026-03-24T10:00:00.000Z",
+        color: "#e8def8",
+    },
+    {
+        id: "claude-pro",
+        icon: Icons.claude,
+        name: "Claude Pro",
+        plan: "Pro Plan",
+        category: "AI Tools",
+        paymentMethod: "Amex ending in 1010",
+        status: "paused",
+        startDate: "2025-06-27T10:00:00.000Z",
+        price: 20.0,
+        currency: "USD",
+        billing: "Monthly",
+        renewalDate: "2026-03-27T10:00:00.000Z",
+        color: "#b8d4e3",
+    },
+    {
+        id: "canva-pro",
+        icon: Icons.canva,
+        name: "Canva Pro",
+        plan: "Yearly Access",
+        category: "Design",
+        paymentMethod: "Visa ending in 7784",
+        status: "cancelled",
+        startDate: "2024-04-02T10:00:00.000Z",
+        price: 119.99,
+        currency: "USD",
+        billing: "Yearly",
+        renewalDate: "2026-04-02T10:00:00.000Z",
+        color: "#b8e8d0",
+    },
+];
